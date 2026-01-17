@@ -1,0 +1,27 @@
+# Spark/Hadoop
+warehouse/
+spark-warehouse/
+metastore_db/
+derby.log
+*.lzo
+*.snappy
+*.parquet
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.env
+
+# Docker
+.docker-temp/
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db

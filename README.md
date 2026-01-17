@@ -43,10 +43,36 @@ docker exec pyspark-iceberg-demo-spark-iceberg-1 /opt/spark/bin/spark-submit \
   /app/pipeline.py
 ```
 
+### 4. Browse the Catalog (Amoro UI)
+Open your browser to [http://localhost:1630](http://localhost:1630) (Login: `admin`/`admin`) to see a visual "Glue-like" console.
+
+#### UI Setup (First Time Only)
+To see your Spark data, you must configure the Optimizer and Catalog in the UI:
+
+1.  **Create Optimizer**: 
+    - Go to **Optimizing** -> **Optimizers** -> **Create Optimizer**.
+    - **Container**: `local`.
+    - **Properties**: Add `memory`: `1024` and `parallelism`: `1`.
+2.  **Create Catalog**:
+    - Go to **Catalogs** -> **+** (Add Catalog).
+    - **Name**: `spark_catalog` (or any name except "Internal").
+    - **Type**: `Iceberg`, **Metastore**: `Custom`.
+    - **Properties (Mandatory)**: 
+      - `catalog-impl`: `org.apache.iceberg.hadoop.HadoopCatalog`
+      - `warehouse`: `/app/warehouse`
+3.  **Switch Catalog**: Use the **top dropdown** menu to switch from "Internal" to your new `spark_catalog`.
+
+Once configured, you can:
+- **Browse Tables**: View all your Iceberg tables and their schemas.
+- **SQL Terminal**: Query your data directly from the browser.
+- **History**: View every table snapshot and transaction visually.
+
+
 ## 📊 Exploring the Results
 
 ### Lineage Visualization
 Visit [http://localhost:3000](http://localhost:3000) to see the Marquez UI.
+
 > [!TIP]
 > To see the jobs, make sure to select the **`pyspark-iceberg-demo`** namespace from the dropdown menu at the top of the Marquez UI.
 
@@ -63,6 +89,8 @@ The Iceberg data and metadata are stored in the local `./warehouse` directory. Y
 - `docker-compose.yml`: Orchestration for Spark, Marquez, and DB.
 - `pipeline.py`: The PySpark script containing the data logic.
 - `sample_data.csv`: Sample COVID statistics for the demo.
+
+
 - `.gitignore`: Keeps the repository clean of temporary Spark/Docker data.
 
 ---

@@ -39,6 +39,19 @@ services:
       - marquez
     restart: on-failure
 
+  amoro:
+    # AMS (Amoro Management Service)
+    image: apache/amoro:latest
+    command: ams
+
+    ports:
+      - "1630:1630"
+    volumes:
+      - ./amoro_data:/var/lib/amoro
+      - ./warehouse:/app/warehouse
+
+    restart: on-failure
+
   spark-iceberg:
     build: .
     volumes:
@@ -49,4 +62,5 @@ services:
       - MARQUEZ_URL=http://marquez:5000
     depends_on:
       - marquez
+      - amoro
     entrypoint: [ "tail", "-f", "/dev/null" ]
